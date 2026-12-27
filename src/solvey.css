@@ -56,6 +56,10 @@ body {
   z-index: 9;
 }
 
+.skip-link:focus {
+  color: #0b0914;
+}
+
 /* The way back to the website */
 
 .site-header {
@@ -136,7 +140,8 @@ body {
   background: #fff;
 }
 
-.site-nav .to-solvey {
+/* With the "a", so that it is stronger than the links beside it, which turn white */
+.site-nav a.to-solvey {
   min-height: 2.7rem;
   margin-left: 1.4rem;
   padding: 0 1.25rem;
@@ -326,7 +331,6 @@ button.drop-zone.dragging {
 /* Once a file is chosen, the field for another one steps back */
 .panel__body:has(
     .options:not([hidden]),
-    .file-summary:not([hidden]),
     .file-list:not(:empty, [hidden]),
     .image-grid:not(:empty, [hidden]),
     .page-grid:not(:empty, [hidden])
@@ -370,7 +374,7 @@ button.primary:hover:not(:disabled) {
   padding: 0.3rem 0.6rem;
 }
 
-/* The five buttons of a page stay in one row, also on a phone */
+/* The five buttons of a page stand in one row, on a phone three and two for the thumb */
 .page-card__actions {
   flex-wrap: nowrap;
 }
@@ -383,6 +387,18 @@ button.primary:hover:not(:disabled) {
   padding: 0;
 }
 
+@media (max-width: 599px) {
+  .page-card__actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .page-card__actions .icon-button {
+    flex-basis: 28%;
+    max-width: none;
+  }
+}
+
 select,
 textarea,
 input:not(
@@ -392,11 +408,21 @@ input:not(
   [type="color"],
   [type="file"]
 ) {
-  min-height: 2.9rem;
   border-color: #ffffff38;
   border-radius: 0;
   background: #000;
   color: #fff;
+}
+
+select,
+input:not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="range"],
+  [type="color"],
+  [type="file"]
+) {
+  min-height: 2.9rem;
 }
 
 select:hover,
@@ -569,5 +595,11 @@ fieldset.options > legend {
 
   .tab {
     padding-inline: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *::before {
+    transition: none !important;
   }
 }
