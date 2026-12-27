@@ -1070,7 +1070,7 @@ export const mountEditor = (container: HTMLElement) => {
       return field(formField.label, input);
     });
     fieldsPanel.replaceChildren(
-      h("h3", { id: "fields-heading" }, "Form fields"),
+      h("h2", { id: "fields-heading" }, "Form fields"),
       h("p", { class: "note" }, "This PDF has fields you can fill in."),
       h("div", { class: "fields" }, ...controls),
       h(
@@ -1187,7 +1187,7 @@ export const mountEditor = (container: HTMLElement) => {
   const tips = h(
     "section",
     { class: "side-panel", "aria-labelledby": "tips-heading" },
-    h("h3", { id: "tips-heading" }, "How it works"),
+    h("h2", { id: "tips-heading" }, "How it works"),
     h(
       "ol",
       { class: "tips" },
