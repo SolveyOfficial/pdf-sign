@@ -26,33 +26,50 @@
     <a class="skip-link" href="#main">Skip to the editor</a>
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href="./">
-          <img src="/src/logo.svg" alt="" width="36" height="36" />
-          <span>Solvey <strong>Fill &amp; Sign</strong></span>
+        <a class="brand" href="https://solvey.in/" aria-label="Solvey, start page">
+          <img src="/src/logo.svg" alt="" width="32" height="32" />solvey.
         </a>
-        <p class="badge">Files never leave your device</p>
+        <nav class="site-nav" aria-label="Solvey">
+          <a href="https://solvey.in/tools/">All free tools</a>
+          <a class="wide" href="https://solvey.in/services/">Services</a>
+          <a class="wide" href="https://solvey.in/portfolio/">Portfolio</a>
+          <a class="to-solvey" href="https://solvey.in/contact/">Start a project</a>
+        </nav>
       </div>
     </header>
     <main class="wrap" id="main" tabindex="-1">
       <section class="panel" aria-labelledby="heading">
-        <h1 id="heading">Fill &amp; sign a PDF</h1>
+        <h1 id="heading"><span>Fill and sign a PDF.</span> <b>No printer needed.</b></h1>
         <p class="panel__description">
           Add your signature, text, dates, ticks and crosses to any PDF, cover up text,
           and fill in PDF forms. The original text stays selectable.
         </p>
         <div class="panel__body"></div>
       </section>
+      <p class="badge">Files never leave your device.</p>
     </main>
-    <footer class="wrap site-footer">
-      <p>
-        Everything happens in your browser: your files are never uploaded, and the app has
-        no tracking.
-      </p>
-      <p>
-        <a href="https://solvey.in">Made by Solvey</a> ·
-        <a href="https://solvey.in/tools/">More free tools</a> ·
-        <a href="THIRD_PARTY_NOTICES.txt">Licences</a>
-      </p>
+    <footer class="site-footer">
+      <section class="wrap for-you" aria-labelledby="for-you">
+        <h2 id="for-you">Need one made <b>for your business?</b></h2>
+        <div>
+          <p>
+            Tell us what your team still does by hand. We build software around the way
+            you work.
+          </p>
+          <a class="to-solvey" href="https://solvey.in/contact/">Start a project</a>
+        </div>
+      </section>
+      <div class="wrap small-print">
+        <p>
+          Your files are never uploaded: your own browser does the work, and nothing here
+          tracks you.
+        </p>
+        <nav aria-label="More">
+          <a href="https://solvey.in/">solvey.in</a>
+          <a href="https://solvey.in/tools/">All free tools</a>
+          <a href="THIRD_PARTY_NOTICES.txt">Licences</a>
+        </nav>
+      </div>
     </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>

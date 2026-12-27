@@ -1,4 +1,5 @@
 import "./styles.css";
+import "./solvey.css";
 
 import { mountEditor } from "./editor";
 

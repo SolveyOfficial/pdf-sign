@@ -1,0 +1,605 @@
+/*
+ * The look of solvey.in for its free tools. This file is the same in every tool
+ * (video-tools, pdf-tools, pdf-sign, image-to-text, gst-invoice, qr-studio):
+ * change it in all of them together. What only one tool needs stays in styles.css.
+ */
+
+:root {
+  --surface-1: #000;
+  --surface-2: #0c0b12;
+  --surface-3: #232130;
+  --border: #45424f;
+  --text: #d6d5dd;
+  --text-muted: #a3a2ae;
+  --link-hover: #fff;
+  --radius: 0;
+  --line: #ffffff1c;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --gutter: clamp(1.25rem, 4.4vw, 4.5rem);
+}
+
+/* One measure for every screen, as on the website */
+html {
+  font-size: clamp(1rem, min(0.52vw + 0.575rem, 0.92vh + 0.5875rem), 1.875rem);
+  scrollbar-color: #4a4759 #000;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0b0914;
+}
+
+:focus-visible {
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(82rem, 100% - 2 * var(--gutter));
+  max-width: none;
+  padding-inline: 0;
+}
+
+.skip-link {
+  top: -6rem;
+  z-index: 9;
+}
+
+.skip-link:focus {
+  color: #0b0914;
+}
+
+/* The way back to the website */
+
+.site-header {
+  border: 0;
+  background: #000;
+}
+
+.site-header__inner {
+  flex-wrap: nowrap;
+  gap: 1.6rem;
+  min-height: 4.5rem;
+  padding-block: 0;
+}
+
+.brand {
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.brand img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.site-nav a {
+  padding: 0.7rem 0.85rem;
+  border-radius: 99px;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: #fff;
+}
+
+.to-solvey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.8rem;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #fff, var(--accent) 78%);
+  color: #0b0914;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  font-family: var(--heading-font);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s;
+}
+
+.to-solvey:hover,
+.to-solvey:focus-visible,
+.site-footer .to-solvey {
+  color: #0b0914;
+}
+
+.to-solvey:hover,
+.to-solvey:focus-visible {
+  background: #fff;
+}
+
+/* With the "a", so that it is stronger than the links beside it, which turn white */
+.site-nav a.to-solvey {
+  min-height: 2.7rem;
+  margin-left: 1.4rem;
+  padding: 0 1.25rem;
+  color: #0b0914;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* The title, what it does, the choice of tools, the tool */
+
+main.wrap {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding-block: clamp(1.6rem, 6vh, 4.6rem) clamp(3.2rem, 9vh, 7rem);
+}
+
+.panel {
+  display: contents;
+}
+
+.panel h1 {
+  order: 1;
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 1rem + 2.7vw, 3.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+
+/* Two sentences: the second one moves to its own line before one of them breaks */
+.panel h1 :is(span, b) {
+  display: inline-block;
+}
+
+.panel h1 b {
+  color: #f7f6fb;
+  font-weight: inherit;
+}
+
+.panel__description {
+  order: 2;
+  max-width: 38em;
+  margin: 1.1rem 0 0;
+  font-size: 1.125rem;
+}
+
+.tabs {
+  order: 3;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: clamp(1.4rem, 3.4vh, 2.4rem);
+  overflow: visible;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px #ffffff30;
+  color: var(--text);
+  line-height: 1.2;
+  transition:
+    color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+/* A block on its way to its place */
+.tab::before {
+  width: 0.56rem;
+  height: 0.56rem;
+  flex: none;
+  background: #85858f;
+  content: "";
+  transform: rotate(24deg);
+  transition:
+    transform 0.5s var(--ease),
+    background-color 0.3s;
+}
+
+.tab:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.tab:hover::before {
+  background: var(--accent);
+  transform: rotate(60deg);
+}
+
+.tab[aria-current="page"] {
+  background: var(--accent);
+  box-shadow: none;
+  color: #0d0b17;
+}
+
+.tab[aria-current="page"]::before {
+  background: #0d0b17;
+  transform: rotate(90deg);
+}
+
+.panel__body {
+  order: 4;
+  gap: 1.5rem;
+  margin-top: clamp(1.4rem, 3.4vh, 2.4rem);
+}
+
+.badge {
+  order: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.badge::before {
+  width: 0.56rem;
+  height: 0.56rem;
+  flex: none;
+  background: var(--accent);
+  content: "";
+}
+
+/* Where files are chosen or let fall */
+
+button.drop-zone {
+  gap: 0.5rem;
+  justify-content: center;
+  min-height: clamp(15rem, 40vh, 26rem);
+  padding: 2rem 1.4rem;
+  border: 0;
+  border-radius: 0;
+  color: var(--text);
+  font-family: inherit;
+  background:
+    linear-gradient(90deg, #ffffff59 50%, #0000 0) 0 0 / 14px 1px repeat-x,
+    linear-gradient(90deg, #ffffff59 50%, #0000 0) 0 100% / 14px 1px repeat-x,
+    linear-gradient(#ffffff59 50%, #0000 0) 0 0 / 1px 14px repeat-y,
+    linear-gradient(#ffffff59 50%, #0000 0) 100% 0 / 1px 14px repeat-y;
+}
+
+button.drop-zone:hover:not(:disabled),
+button.drop-zone.dragging {
+  background-color: #c5b9f914;
+}
+
+.drop-zone::before {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 1.1rem;
+  background: var(--accent);
+  content: "";
+  transform: rotate(24deg);
+  transition: transform 0.6s var(--ease);
+}
+
+.drop-zone:hover::before {
+  transform: rotate(90deg);
+}
+
+.drop-zone.dragging::before {
+  transform: translateY(0.7rem) rotate(90deg) scale(1.2);
+}
+
+.drop-zone__label {
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.drop-zone__hint {
+  max-width: 26em;
+  font-size: 1rem;
+}
+
+/* Once a file is chosen, the field for another one steps back */
+.panel__body:has(
+    .options:not([hidden]),
+    .file-list:not(:empty, [hidden]),
+    .image-grid:not(:empty, [hidden]),
+    .page-grid:not(:empty, [hidden])
+  )
+  button.drop-zone {
+  min-height: 11rem;
+}
+
+/* Buttons and fields */
+
+button,
+label.button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.25rem;
+  border-color: #ffffff38;
+  border-radius: 99px;
+  background: #000;
+  font-weight: 500;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background 0.25s;
+}
+
+button.primary {
+  min-height: 3.25rem;
+  padding: 0.6rem 1.8rem;
+  border: 0;
+  background: linear-gradient(135deg, #fff, var(--accent) 78%);
+  color: #0b0914;
+  font-family: var(--heading-font);
+}
+
+button.primary:hover:not(:disabled) {
+  background: #fff;
+  color: #0b0914;
+}
+
+.icon-button {
+  min-width: 2.75rem;
+  padding: 0.3rem 0.6rem;
+}
+
+/* The five buttons of a page stand in one row, on a phone three and two for the thumb */
+.page-card__actions {
+  flex-wrap: nowrap;
+}
+
+.page-card__actions .icon-button {
+  min-width: 0;
+  flex: 1 1 0;
+  max-width: 2.75rem;
+  min-height: 2.5rem;
+  padding: 0;
+}
+
+@media (max-width: 599px) {
+  .page-card__actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .page-card__actions .icon-button {
+    flex-basis: 28%;
+    max-width: none;
+  }
+}
+
+select,
+textarea,
+input:not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="range"],
+  [type="color"],
+  [type="file"]
+) {
+  border-color: #ffffff38;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+}
+
+select,
+input:not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="range"],
+  [type="color"],
+  [type="file"]
+) {
+  min-height: 2.9rem;
+}
+
+select:hover,
+textarea:hover,
+input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="color"],
+    [type="file"]
+  ):hover {
+  border-color: #ffffff70;
+}
+
+.options {
+  gap: 1.5rem;
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  border-color: #ffffff24;
+}
+
+.choice__option {
+  padding: 0.9rem 1rem;
+  border-color: #ffffff24;
+  border-radius: 0;
+  background: #000;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+
+.choice__option:hover {
+  border-color: #ffffff70;
+}
+
+.choice__option:has(input:checked) {
+  border-color: var(--accent);
+  background: #c5b9f914;
+}
+
+.preview,
+.status__preview :is(video, img) {
+  border-radius: 0;
+}
+
+.status__result {
+  gap: 0.8rem;
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  background: #000;
+}
+
+.status__error,
+.warning,
+.notice {
+  border-radius: 0;
+}
+
+legend {
+  color: #fff;
+}
+
+fieldset.options > legend {
+  padding-inline: 0.7rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.panel__body :is(h2, h3) {
+  letter-spacing: -0.018em;
+}
+
+/* The end of the page */
+
+.site-footer {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.for-you {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.6rem clamp(2rem, 6vw, 8rem);
+  align-items: end;
+  padding-block: clamp(2.4rem, 7vh, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+.for-you h2 {
+  margin: 0;
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(1.95rem, 1.3rem + 2.05vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+
+.for-you h2 b {
+  display: block;
+  color: var(--accent);
+  font-weight: inherit;
+}
+
+.for-you p {
+  max-width: 27em;
+  margin-bottom: 1.4rem;
+  color: var(--text);
+  font-size: 1.125rem;
+}
+
+.small-print {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 3rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: 1.6rem 2.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.small-print p {
+  max-width: 44em;
+}
+
+.small-print nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.6rem;
+}
+
+.small-print a {
+  padding-block: 0.4rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.small-print a:hover,
+.small-print a:focus-visible {
+  color: #fff;
+}
+
+@media (max-width: 899px) {
+  .site-nav .wide {
+    display: none;
+  }
+
+  .for-you {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .site-header__inner {
+    min-height: 4rem;
+  }
+
+  .site-nav .to-solvey {
+    display: none;
+  }
+
+  .site-nav a {
+    padding-right: 0;
+  }
+
+  .tab {
+    padding-inline: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *::before {
+    transition: none !important;
+  }
+}
